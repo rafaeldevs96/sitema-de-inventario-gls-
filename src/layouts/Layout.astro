@@ -21,30 +21,43 @@ const { title } = Astro.props;
 	</body>
 </html>
 <style is:global>
-	:root {
-		--accent: 136, 58, 234;
-		--accent-light: 224, 204, 250;
-		--accent-dark: 49, 10, 101;
-		--accent-gradient: linear-gradient(
-			45deg,
-			rgb(var(--accent)),
-			rgb(var(--accent-light)) 30%,
-			white 60%
-		);
-	}
-	html {
-		font-family: system-ui, sans-serif;
-		background: #13151a;
-	}
-	code {
-		font-family:
-			Menlo,
-			Monaco,
-			Lucida Console,
-			Liberation Mono,
-			DejaVu Sans Mono,
-			Bitstream Vera Sans Mono,
-			Courier New,
-			monospace;
-	}
+    :root {
+        /* 🎨 PALETA GLS EXTRAÍDA DEL LOGO */
+        
+        /* Azul GLS (Texto y cara superior) - Aprox #00B5E2 */
+        --accent: 0, 181, 226; 
+        
+        /* Amarillo GLS (Cara izquierda) - Aprox #FDD100 */
+        --accent-light: 253, 209, 0; 
+        
+        /* Rojo GLS (Cara derecha) - Aprox #E30613 */
+        --accent-red: 227, 6, 19;
+        
+        /* Un azul más oscuro para contrastes */
+        --accent-dark: 0, 90, 120; 
+
+        /* Degradado de la marca: Azul -> Amarillo -> Rojo (Sutil) */
+        --accent-gradient: linear-gradient(
+            45deg,
+            rgb(var(--accent)),       /* Azul */
+            rgb(var(--accent-light)) 50%, /* Amarillo en el medio */
+            rgb(var(--accent-red)) 90%    /* Toque de rojo al final */
+        );
+    }
+
+    html {
+        font-family: system-ui, sans-serif;
+        background: #13151a; /* Mantenemos el modo oscuro que te gusta */
+        color: white; /* Texto base blanco para contraste */
+    }
+
+    code {
+        font-family: Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono,
+            Bitstream Vera Sans Mono, Courier New, monospace;
+    }
+    
+    /* Agregué esto para que tus títulos usen el azul de la marca automáticamente */
+    h1, h2, h3 {
+        color: rgb(var(--accent));
+    }
 </style>

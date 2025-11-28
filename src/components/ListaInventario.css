@@ -1,0 +1,137 @@
+/* src/components/ListaInventario.css */
+
+.gestor-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* --- PANEL SUPERIOR --- */
+.panel-superior {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+@media (min-width: 900px) {
+    .panel-superior {
+        /* ⚠️ CAMBIO CLAVE DE PROPORCIÓN: 
+           Formulario (1 parte) vs Totales (2 partes) 
+           Antes el formulario robaba mucho espacio */
+        grid-template-columns: 1fr 2.5fr; 
+        align-items: stretch; /* Misma altura */
+    }
+}
+
+/* --- TARJETAS DE TOTALES (EL PROTOAGONISTA) --- */
+.area-totales {
+    display: flex;
+    gap: 20px;
+}
+
+.card-total {
+    flex: 1;
+    background: linear-gradient(145deg, #1d2129 0%, #15181e 100%); /* Degradado sutil */
+    padding: 20px; /* Más espacio interno */
+    border-radius: 12px;
+    border: 1px solid #333;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5); /* Sombra fuerte para que "floten" */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s;
+}
+
+.card-total:hover {
+    transform: translateY(-2px); /* Efecto 3D al pasar mouse */
+}
+
+.card-total h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: #888;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* 💰 EL DATO GIGANTE */
+.dato-gigante {
+    font-size: 3.5rem; /* ⚠️ AUMENTADO (Antes era 2rem) */
+    font-weight: 800;
+    margin: 5px 0;
+    line-height: 1;
+}
+
+.card-total small {
+    background: rgba(255,255,255,0.05);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: #bbb;
+}
+
+/* Colores Neón */
+.card-azul .dato-gigante { 
+    color: rgb(0, 181, 226); 
+    text-shadow: 0 0 30px rgba(0, 181, 226, 0.25); /* Resplandor azul */
+}
+.card-azul { border-bottom: 4px solid rgb(0, 181, 226); }
+
+.card-verde .dato-gigante { 
+    color: #22c55e; 
+    text-shadow: 0 0 30px rgba(34, 197, 94, 0.25); /* Resplandor verde */
+}
+.card-verde { border-bottom: 4px solid #22c55e; }
+
+
+/* --- EL RESTO DEL CSS (Listas inferiores) --- */
+/* (Mantenlo igual que antes) */
+.panel-inferior-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    background: #1d2129;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #2d3748;
+}
+
+@media (min-width: 900px) {
+    .panel-inferior-grid { grid-template-columns: 1fr 1fr; }
+    .borde-izquierdo { border-left: 1px solid #333; padding-left: 30px; }
+}
+
+.titulo-lista { margin-top: 0; border-bottom: 2px solid #333; padding-bottom: 10px; margin-bottom: 20px; color: white; }
+.titulo-historial { color: #aaa; }
+.lista-sin-estilo { list-style: none; padding: 0; margin: 0; }
+
+.item-inventario {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px; border-bottom: 1px solid #333; transition: background 0.2s;
+}
+.item-inventario:hover { background: #2a2f3a; }
+
+.acciones { display: flex; gap: 8px; }
+.btn-vender { background: #22c55e; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 0.8rem; }
+.btn-vender:hover { background: #16a34a; }
+.btn-eliminar { background: transparent; border: 1px solid #ef4444; color: #ef4444; padding: 4px 8px; border-radius: 4px; cursor: pointer; }
+.btn-eliminar:hover { background: #ef4444; color: white; }
+.badge-vendido { background: #22c55e; color: black; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: bold; margin-right: 8px; }
+.item-vendido { opacity: 0.8; }
+
+
+.area-totales {
+    display: flex;
+    flex-direction: column; /* 📱 MÓVIL: Uno encima del otro (apilados) */
+    gap: 15px;
+}
+
+/* 💻 PC: Cuando la pantalla sea grande, los ponemos lado a lado */
+@media (min-width: 900px) {
+    .area-totales {
+        flex-direction: row; 
+    }
+}
